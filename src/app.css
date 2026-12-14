@@ -234,3 +234,5 @@ html, body { margin: 0; background: #ab8e76; -webkit-text-size-adjust: 100%; }
 
 /* Niente zoom con due tocchi rapidi; restano scorrimento e zoom con due dita */
 :where(html, html *) { touch-action: manipulation; }
+/* la foto sul telefono non c’è: via anche il credito */
+@media (hover: none), (max-width: 760px) { .gd-app .gd-footer { display: none; } }
