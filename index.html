@@ -12,8 +12,24 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2">
 <link rel="icon" href="./icon.png?v=2">
 <link rel="manifest" href="./manifest.json">
+<style>
+#sp-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:22px;color:#fff;font:800 30px/1 "Bricolage Grotesque Variable",system-ui,sans-serif;letter-spacing:-.02em;background:radial-gradient(90% 60% at 80% 8%,#ffffff30,transparent 70%),linear-gradient(150deg,#2a9a7e,#0f5d4a 55%,#05291f);animation:sps-out .45s ease 1.25s forwards}
+#sp-splash svg{width:132px;height:132px;filter:drop-shadow(0 18px 26px #0007);animation:sps-coin .9s cubic-bezier(.2,1.4,.4,1) both}
+#sp-splash span{animation:sps-up .5s ease .35s both}
+#sp-splash i{width:120px;height:4px;border-radius:4px;background:#ffffff2e;overflow:hidden}
+#sp-splash i::after{content:"";display:block;height:100%;background:#ffd978;transform-origin:left;animation:sps-bar 1s ease-in-out .2s both}
+@keyframes sps-coin{from{opacity:0;transform:perspective(600px) translateY(30px) rotateY(-200deg) scale(.5)}to{opacity:1;transform:perspective(600px) rotateY(0) scale(1)}}
+@keyframes sps-up{from{opacity:0;translate:0 12px}}
+@keyframes sps-bar{from{transform:scaleX(0)}}
+@keyframes sps-out{to{opacity:0;visibility:hidden;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){#sp-splash{animation-delay:.5s}#sp-splash svg,#sp-splash span,#sp-splash i::after{animation:none}}
+</style>
 </head>
 <body>
+<div id="sp-splash" aria-hidden="true">
+<svg viewBox="200 208 620 620"><circle cx="520" cy="530" r="300" fill="#8f5f12"/><circle cx="500" cy="508" r="300" fill="#f4cb62"/><circle cx="500" cy="508" r="240" fill="#ffdd85" stroke="#fff6d2" stroke-width="10"/><g fill="none" stroke="#0b4a3a" stroke-width="54" stroke-linecap="round"><path d="M609 408A132 132 0 1 0 609 608"/><path d="M345 477H522"/><path d="M345 553H500"/></g></svg>
+<span>Spese 2</span><i></i>
+</div>
 <div id="root"></div>
 <script type="module" src="/src/main.tsx"></script>
 </body>
