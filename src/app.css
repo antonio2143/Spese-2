@@ -236,3 +236,5 @@ html, body { margin: 0; background: #ab8e76; -webkit-text-size-adjust: 100%; }
 :where(html, html *) { touch-action: manipulation; }
 /* la foto sul telefono non c’è: via anche il credito */
 @media (hover: none), (max-width: 760px) { .gd-app .gd-footer { display: none; } }
+/* interruttore del rimborso nella finestra di spesa */
+.gd-app .sp-refund { font-size: 15px; font-weight: 650; min-height: 44px; padding-inline: 4px; }

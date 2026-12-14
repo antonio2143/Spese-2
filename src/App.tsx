@@ -305,7 +305,7 @@ function ItemDialog({ start, month, close, say }: { start: Partial<S.Item>; mont
       {c.s.length > 0 && <select aria-label="Sottocategoria" value={sub} onChange={e => setSub(e.target.value)}><option value="">Nessuna sottocategoria</option>{c.s.map(z => <option key={z.id} value={z.id}>{z.n}</option>)}</select>}
       <input placeholder="Nota" aria-label="Nota" maxLength={60} value={note} onChange={e => setNote(e.target.value)} />
       <input type="date" aria-label="Data" value={date} onChange={e => setDate(e.target.value)} />
-      <label className="sp-check"><input type="checkbox" checked={ref} onChange={e => setRef(e.target.checked)} />È un rimborso</label>
+      <label className="sp-switch sp-refund">È un rimborso<input type="checkbox" role="switch" checked={ref} onChange={e => setRef(e.target.checked)} /></label>
       <div className="sp-btns"><button className="gd-primary">Salva</button>
         {start.id && <button type="button" className="gd-secondary" onClick={e => { if (sure(e)) { S.update({ items: items.filter(x => x.id !== start.id) }); close(); say("Eliminata"); } }}><Trash2 aria-hidden="true" />Elimina</button>}</div>
     </form>
