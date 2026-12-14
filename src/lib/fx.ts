@@ -1,4 +1,6 @@
 // Effetti di contorno: onda al tocco e pioggia di monete quando salvi una spesa.
+import { zoom } from "./zoom";
+
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 function spawn(cls: string, style: Record<string, string>, ms: number, text = "") {
   const e = document.createElement("i");
@@ -40,8 +42,11 @@ function burst(tile: Element, x: number, y: number) {
 addEventListener("click", ev => {
   const t = ev.target as Element;
   if (t.closest("button, a, input, select, label, form")) return;
-  const tile = t.closest(TILES);
-  if (tile && fxOn(tile)) burst(tile, ev.clientX, ev.clientY);
+  const tile = t.closest<HTMLElement>(TILES);
+  if (!tile || tile.closest(".sp-zoom") || !fxOn(tile)) return;
+  // sul touch il tocco apre la sezione ingrandita (in Gestione ci sono solo moduli, lì resta l'onda)
+  if (matchMedia("(hover: none)").matches && !tile.closest(".sp-manage")) zoom(tile, tile.closest<HTMLElement>(".gd-app")!);
+  else burst(tile, ev.clientX, ev.clientY);
 });
 // Col mouse lo stesso effetto parte entrando nel riquadro (non a ogni movimento al suo interno).
 addEventListener("pointerover", ev => {

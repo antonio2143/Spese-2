@@ -217,7 +217,7 @@ function Manage({ say }: { say: (s: string) => void }) {
     <Panel title="Preferenze">
       <label className="sp-field">Budget del periodo (€)<input inputMode="decimal" defaultValue={data.budget || ""} key={data.budget} onBlur={e => { const v = S.num(e.target.value) || 0; if (v !== data.budget) S.update({ budget: v }); }} /></label>
       <label className="sp-field">Il mese inizia il giorno<input inputMode="numeric" defaultValue={S.startDay()} onBlur={e => S.setPref("spese.startday", String(Math.min(31, Math.max(1, parseInt(e.target.value) || 1))))} /></label>
-      <label className="sp-field">Il tuo nome<input defaultValue={S.ls("spese.name") ?? ""} onBlur={e => S.setPref("spese.name", e.target.value.trim())} /></label>
+      <label className="sp-field">Il tuo nome (per il benvenuto)<input defaultValue={S.ls("spese.name") ?? ""} onBlur={e => S.setPref("spese.name", e.target.value.trim())} /></label>
     </Panel>
     {rest && <>
     <Panel title="Categorie" subtitle="Nome, colore, budget">

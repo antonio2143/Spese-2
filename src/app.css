@@ -201,3 +201,22 @@ html, body { margin: 0; background: #ab8e76; -webkit-text-size-adjust: 100%; }
 
 /* Touch: nessuna inclinazione dei riquadri */
 @media (hover: none) { .gd-app :where(.gd-panel, .gd-metric) { transform: none; } }
+
+/* ---------- Ingrandimento ---------- */
+@media (hover: hover) {
+  .gd-app[data-fx="1"] .gd-panel:not(.gd-balance) { transition: scale .28s cubic-bezier(.3, 1.6, .5, 1), --rx .25s ease-out, --ry .25s ease-out; }
+  .gd-app[data-fx="1"] :is(.gd-panel, .gd-metric):hover { scale: 1.018; z-index: 4; }
+  .gd-app[data-fx="1"] :is(.gd-metric, .gd-balance):hover { scale: 1.045; }
+  .gd-app[data-fx="1"] .sp-manage .gd-panel:hover { scale: 1.01; }
+}
+.gd-app .sp-zoom { position: fixed; inset: 0; z-index: 2000; overflow: hidden; outline: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.gd-app .sp-zoom-box { position: fixed; background: var(--gd-surface); }
+.gd-app .sp-zoom-box :is(.gd-panel, .gd-metric) { box-shadow: 0 24px 60px rgb(0 0 0 / 45%); }
+.gd-app .sp-zoom-hint { position: absolute; inset-inline: 0; bottom: calc(22px + env(safe-area-inset-bottom)); margin: 0; text-align: center; color: #fff; font-size: 13px; font-weight: 700; }
+
+/* ---------- Puntatore (solo con il mouse) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html, html .gd-app, html .gd-app .sp-zoom { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3 26 14 16.5 16.5 12 26Z' fill='%230f7a60' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='23' r='5' fill='%23ffd978' stroke='%238f5f12' stroke-width='1.4'/%3E%3C/svg%3E") 4 3, auto; }
+  html .gd-app :is(button, a, select, summary, [type="checkbox"], [type="radio"], [type="color"], label:has([type="checkbox"])):not(:disabled) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd978' stroke='%238f5f12' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fff6d2' stroke-width='1'/%3E%3Cg fill='none' stroke='%230b4a3a' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M20.5 11.6A6 6 0 1 0 20.5 20.4'/%3E%3Cpath d='M9.8 14.4h8M9.8 17.8h7'/%3E%3C/g%3E%3C/svg%3E") 16 16, pointer; }
+  html .gd-app :is(input:not([type="checkbox"], [type="radio"], [type="color"], [type="range"], [type="file"]), textarea) { cursor: text; }
+}
