@@ -354,7 +354,7 @@ export default function App() {
     // Gestione ha pannelli molto alti: solo una dissolvenza, senza 3D
     if (view === "gestione") { gsap.fromTo(layer, { opacity: 0 }, { opacity: 1, duration: .22, clearProps: "opacity" }); return; }
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    tl.from(layer.querySelectorAll("[data-gd-enter]"), { y: 36, opacity: 0, ...(fx3d ? { rotationX: -38, transformPerspective: 900, transformOrigin: "50% 0%" } : {}), stagger: .045, duration: .5, clearProps: "transform,opacity" }, 0);
+    tl.from(layer.querySelectorAll("[data-gd-enter]"), { y: 36, opacity: 0, ...(fx3d && !matchMedia("(hover: none)").matches ? { rotationX: -38, transformPerspective: 900, transformOrigin: "50% 0%" } : {}), stagger: .045, duration: .5, clearProps: "transform,opacity" }, 0);
     const bars = layer.querySelectorAll(".gd-stack-bar");
     if (bars.length) tl.from(bars, { scaleY: 0, stagger: .03, duration: .46, clearProps: "transform" }, .15);
     layer.querySelectorAll<HTMLElement>("[data-gd-count]").forEach(el => {

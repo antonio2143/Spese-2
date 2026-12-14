@@ -8,6 +8,8 @@ export function useParallax(root: RefObject<HTMLDivElement | null>, dep: unknown
   useEffect(() => {
     const app = root.current;
     if (!app || !enabled || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Su touch i riquadri restano dritti: Safari aggiorna lo scorrimento in ritardo e li lascia storti.
+    const touch = matchMedia("(hover: none)").matches;
     let card: HTMLElement | null = null, frame = 0, px = 0, py = 0, moved = false;
 
     const reset = () => { card?.style.removeProperty("--rx"); card?.style.removeProperty("--ry"); card?.removeAttribute("data-tilt"); card = null; };
@@ -21,6 +23,7 @@ export function useParallax(root: RefObject<HTMLDivElement | null>, dep: unknown
       });
       // le schede vicine ai bordi si piegano all'indietro, al centro sono piatte
       // prima tutte le misure, poi le scritture
+      if (touch) return;
       [...app.querySelectorAll<HTMLElement>(CARDS)].filter(el => !el.closest(".sp-manage")).map(el => [el, el.getBoundingClientRect()] as const).forEach(([el, r]) => {
         const d = clamp((r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2));
         el.style.setProperty("--scr", `${(Math.sign(d) * Math.max(0, Math.abs(d) - .25) * 14).toFixed(2)}deg`);
@@ -29,6 +32,7 @@ export function useParallax(root: RefObject<HTMLDivElement | null>, dep: unknown
     const ask = () => { frame ||= requestAnimationFrame(paint); };
     const move = (e: PointerEvent) => {
       px = e.clientX; py = e.clientY; moved = true; ask();
+      if (touch) return;
       const next = (e.target as Element).closest?.<HTMLElement>(CARDS) ?? null;
       if (next !== card) reset();
       if (!next || next.closest(".sp-manage")) return;

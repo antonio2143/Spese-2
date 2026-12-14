@@ -198,3 +198,6 @@ html, body { margin: 0; background: #ab8e76; -webkit-text-size-adjust: 100%; }
 .gd-app[data-theme="dark"] .sp-cal button:not([aria-pressed="true"]) small { color: color-mix(in srgb, var(--gd-coral) 75%, #fff); }
 .gd-app :is(.gd-primary, .gd-secondary, .gd-icon-button, .sp-chips button, .sp-skins button, .sp-cal button) { transition: scale .15s ease-out, background-color .15s ease-out; }
 .gd-app :is(.gd-primary, .gd-secondary, .gd-icon-button, .sp-chips button, .sp-skins button, .sp-cal button):active { scale: .96; }
+
+/* Touch: nessuna inclinazione dei riquadri */
+@media (hover: none) { .gd-app :where(.gd-panel, .gd-metric) { transform: none; } }

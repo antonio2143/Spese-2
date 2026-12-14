@@ -63,7 +63,7 @@ const io = new IntersectionObserver(entries => {
     io.unobserve(target);
     if (!fxOn(target)) return;
     const delay = n++ * 90;
-    if (!initial) target.animate(
+    if (!initial && !matchMedia("(hover: none)").matches) target.animate(
       [{ opacity: 0, translate: "0 34px", scale: ".92" }, { opacity: 1, translate: "0 0", scale: "1" }],
       { duration: 520, delay, easing: "cubic-bezier(.2,1.3,.4,1)", fill: "backwards" });
     if (target.matches(".gd-metric, .gd-balance")) layer(target, "sp-shine", 1500 + delay, { "--delay": `${delay + 250}ms` });
