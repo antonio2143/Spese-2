@@ -6,7 +6,7 @@
 /* ---------- Telefono ---------- */
 @media (max-width: 760px) {
   .gd-app { --h1: #23836c; --h2: #0f5d4a; --h3: #073b31; font-size: 15px; }
-  .gd-app.gd-app .gd-surround { padding: calc(10px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom)); }
+  .gd-app.gd-app .gd-surround { padding: calc(28px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom)); }
   /* via le cornici annidate: i riquadri usano tutta la larghezza */
   .gd-app.gd-app :is(.gd-top, .gd-stage) { background: none; border: 0; box-shadow: none; padding-inline: 0; }
   .gd-app.gd-app :is(.gd-stage-wrap, .gd-stage, .gd-stage-scroll) { padding: 0; margin: 0; }
