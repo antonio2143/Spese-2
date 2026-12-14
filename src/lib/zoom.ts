@@ -47,7 +47,9 @@ export function zoom(tile: HTMLElement, app: HTMLElement) {
     layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
     setTimeout(() => layer.remove(), 320);
   };
-  layer.addEventListener("click", e => { e.stopPropagation(); close?.(); });
+  // un doppio tocco non deve aprire e richiudere subito
+  const opened = performance.now();
+  layer.addEventListener("click", e => { e.stopPropagation(); if (performance.now() - opened > 350) close?.(); });
   layer.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
   addEventListener("keydown", key); addEventListener("hashchange", done); addEventListener("resize", done);
 }

@@ -220,3 +220,17 @@ html, body { margin: 0; background: #ab8e76; -webkit-text-size-adjust: 100%; }
   html .gd-app :is(button, a, select, summary, [type="checkbox"], [type="radio"], [type="color"], label:has([type="checkbox"])):not(:disabled) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd978' stroke='%238f5f12' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fff6d2' stroke-width='1'/%3E%3Cg fill='none' stroke='%230b4a3a' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M20.5 11.6A6 6 0 1 0 20.5 20.4'/%3E%3Cpath d='M9.8 14.4h8M9.8 17.8h7'/%3E%3C/g%3E%3C/svg%3E") 16 16, pointer; }
   html .gd-app :is(input:not([type="checkbox"], [type="radio"], [type="color"], [type="range"], [type="file"]), textarea) { cursor: text; }
 }
+
+/* ---------- Telefono: sfondo unico a tutto schermo ---------- */
+/* Fermo, più grande dello schermo e senza sfocatura: niente bordi scoperti né righe mentre si scorre */
+@media (hover: none), (max-width: 760px) {
+  html { min-height: calc(100% + env(safe-area-inset-top)); }
+  .gd-app.gd-app { min-block-size: 100lvh; }
+  .gd-app.gd-app.gd-app .sp-bg { inset: -160px -40px auto; inline-size: auto; block-size: calc(100lvh + 320px); translate: none; scale: 1; will-change: auto; }
+  .gd-app.gd-app[data-skin="sabbia"] .sp-bg { background: radial-gradient(90% 55% at 85% 14%, #d9b48f, transparent 75%), linear-gradient(175deg, #b8997f, #8a6a55 55%, #6b5142); filter: none; }
+  .gd-app.gd-app[data-skin="sabbia"][data-theme="dark"] .sp-bg { filter: brightness(.55); }
+  .gd-app.gd-app[data-skin]::before { display: none; }
+}
+
+/* Niente zoom con due tocchi rapidi; restano scorrimento e zoom con due dita */
+:where(html, html *) { touch-action: manipulation; }
