@@ -43,11 +43,11 @@
   .gd-app.gd-app .gd-balance .gd-primary { background: #fff; color: var(--h3); }
   .gd-app.gd-app .gd-balance .gd-secondary { background: rgb(255 255 255 / 16%); color: #fff; border: 1px solid rgb(255 255 255 / 28%); }
   .gd-app.gd-app .gd-balance .gd-delta { background: rgb(255 255 255 / 20%); color: #fff; }
-  .gd-app.gd-app .gd-streams { background: rgb(0 0 0 / 18%); border-radius: 17px; padding: 11px 4px; }
-  .gd-app.gd-app .gd-streams div { padding: 0 10px; }
-  .gd-app.gd-app .gd-streams span { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gd-app.gd-app .gd-streams { background: rgb(0 0 0 / 18%); border-radius: 18px; padding: 13px 0; }
+  .gd-app.gd-app .gd-streams div { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0 5px; text-align: center; }
+  .gd-app.gd-app .gd-streams span { max-inline-size: 100%; font-size: clamp(11px, 3.2vw, 13px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .gd-app.gd-app .gd-streams span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px #fff9; }
-  .gd-app.gd-app .gd-streams strong { font-size: 15px; font-weight: 700; }
+  .gd-app.gd-app .gd-streams strong { margin: 0; font-size: clamp(14px, 4.3vw, 18px); font-weight: 750; white-space: nowrap; }
 
   /* numeri rapidi */
   .gd-app.gd-app .gd-summary { background: none; border: 0; box-shadow: none; padding: 0; gap: 12px; }
