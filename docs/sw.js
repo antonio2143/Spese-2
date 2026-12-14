@@ -1,7 +1,7 @@
 /* Service worker di Spese: fa funzionare l'app anche senza connessione.
    Quando modifichi index.html non serve toccare nulla: la pagina viene sempre
    presa dalla rete se c'è connessione. Cambia VERSION solo se aggiungi file nuovi. */
-const VERSION = 'spese-v5';
+const VERSION = 'spese2-v1';
 const SHELL = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('spese2-') && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
